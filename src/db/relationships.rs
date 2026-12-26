@@ -105,9 +105,9 @@ pub async fn upsert_relationship(
 ) -> Result<(), AppError> {
     sqlx::query(&super::q(
         "INSERT INTO relationships (user_id, target_user_id, type)
-         VALUES (?, ?, ?)
-         ON CONFLICT (user_id, target_user_id)
-         DO UPDATE SET type = excluded.type, created_at = created_at",
+VALUES (?, ?, ?)
+ON CONFLICT (user_id, target_user_id)
+DO UPDATE SET type = excluded.type",
     ))
     .bind(user_id)
     .bind(target_id)
